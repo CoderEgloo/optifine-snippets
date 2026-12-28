@@ -1,388 +1,418 @@
 {
 	"Pack.mcmeta-Data": {
 		"prefix": "pack.mcmeta",
+		"include": "pack.mcmeta",
 		"body": [
 			"{",
-      		"  \"pack\": {",
-			"    \"pack_format\": ${1:version-num},",
-			"    \"description\": \"${2:pack-desc}\"",
+			"  \"pack\": {",
+			"    \"description\": \"${1:My resource pack}\",",
+			"    \"min_format\": ${2:69},",
+			"    \"max_format\": ${3:104}",
 			"  }",
 			"}"
 		],
-		"description": "create pack.mcmeta framework"
-
+		"description": "pack.mcmeta for Minecraft 1.21.9 (format 69) and newer"
 	},
 	"Emissive.properties": {
 		"prefix": "suffix.emissive",
+		"include": "**/optifine/emissive.properties",
 		"body": [
-			"suffix.emissive=_e"
+			"suffix.emissive=${1:_e}"
 		],
-		"description": ""
-
+		"description": "emissive.properties: file name ending of glowing textures"
 	},
 	"skins.": {
 		"prefix": "skins.",
-		"body": [
-			"skins.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": ""
-
+		"body": [
+			"skins.${1:1}=${2:2-4}"
+		],
+		"description": "Random entities: old name of textures.N, use textures.N in new packs"
 	},
 	"weights.": {
 		"prefix": "weights.",
-		"body": [
-			"weights.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "setting texture ratio"
-
+		"body": [
+			"weights.${1:1}=${2:10 10 3}"
+		],
+		"description": "Random entities: how often each texture is used, one number per texture"
 	},
 	"textures.": {
 		"prefix": "textures.",
-		"body": [
-			"textures.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "declaring custom item textures"
-
+		"body": [
+			"textures.${1:1}=${2:2-4}"
+		],
+		"description": "Random entities: textures this rule may use (1 = vanilla texture). Old name: skins.N"
 	},
 	"biome.": {
-		"prefix": "biome.",
-		"body": [
-			"biome.${1:N}="
+		"prefix": "biomes.",
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "customizing spawn biome"
-
+		"body": [
+			"biomes.${1:1}=${2:plains forest}"
+		],
+		"description": "Random entities: only in these biomes (space-separated list)"
 	},
-
 	"heights.": {
 		"prefix": "heights.",
-		"body": [
-			"heights.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "customizing spawn height"
-
+		"body": [
+			"heights.${1:1}=${2:0-55}"
+		],
+		"description": "Random entities: only at these heights. Negative range: (-64)-0"
 	},
 	"name.": {
 		"prefix": "name.",
-		"body": [
-			"name.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "customizing texture name"
-
+		"body": [
+			"name.${1:1}=${2:ipattern:*example*}"
+		],
+		"description": "Random entities: only if the entity has this name"
 	},
-
 	"professions.": {
 		"prefix": "professions.",
-		"body": [
-			"professions.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on villager profession"
-
+		"body": [
+			"professions.${1:1}=${2:farmer librarian:1,3-4}"
+		],
+		"description": "Random entities: villager professions, optionally with levels"
 	},
-
 	"colors.": {
 		"prefix": "colors.",
-		"body": [
-			"colors.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on collar/shulker color"
-
+		"body": [
+			"colors.${1:1}=${2:pink magenta purple}"
+		],
+		"description": "Random entities: collar, sheep, llama or shulker box colors. Old name: collarColors.N"
 	},
-
 	"baby.": {
 		"prefix": "baby.",
-		"body": [
-			"baby.${1:N}=${2|true,false|}"
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "mob age"
-
+		"body": [
+			"baby.${1:1}=${2|true,false|}"
+		],
+		"description": "Random entities: only babies (true) or only adults (false)"
 	},
-
 	"health.": {
 		"prefix": "health.",
-		"body": [
-			"health.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "setting texture based on mob health"
-
+		"body": [
+			"health.${1:1}=${2:0-50%}"
+		],
+		"description": "Random entities: health range, as a number or a percentage"
 	},
-
 	"moonPhase.": {
 		"prefix": "moonPhase.",
-		"body": [
-			"moonPhase.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on in-game moon cycle"
-
+		"body": [
+			"moonPhase.${1:1}=${2:0-2 4-7}"
+		],
+		"description": "Random entities: moon phases, 0 to 7"
 	},
-
 	"dayTime.": {
 		"prefix": "dayTime.",
-		"body": [
-			"dayTime.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on in-game time"
-
+		"body": [
+			"dayTime.${1:1}=${2:2000-10000}"
+		],
+		"description": "Random entities: time of day in ticks, 0 to 24000"
 	},
-
 	"weather.": {
 		"prefix": "weather.",
-		"body": [
-			"weather.${1:N}=${2|clear,rain,thunder|}"
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on in-game weather"
-
+		"body": [
+			"weather.${1:1}=${2|clear,rain,thunder|}"
+		],
+		"description": "Random entities: weather, several allowed, for example: clear rain"
 	},
-
 	"nbt.": {
-		"prefix": "nbt.N.TAG",
-		"body": [
-			"nbt.${1:N}.${2:TAG}="
+		"prefix": "nbt.",
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on mob size (slimes, mamgma cubes, phantoms)"
-
+		"body": [
+			"nbt.${1:1}.${2:carriedBlockState.Name}=${3:minecraft:grass_block}"
+		],
+		"description": "Random entities: only if this NBT tag matches (client-side data only)"
 	},
-
+	"sizes.": {
+		"prefix": "sizes.",
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
+		],
+		"body": [
+			"sizes.${1:1}=${2:0 1 3}"
+		],
+		"description": "Random entities: slime, magma cube (0-255) or phantom (0-64) size"
+	},
 	"blocks.": {
 		"prefix": "blocks.",
-		"body": [
-			"blocks.${1:N}="
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
 		],
-		"description": "texture based on block that entity is standing on"
-
+		"body": [
+			"blocks.${1:1}=${2:grass_block}"
+		],
+		"description": "Random entities: block the entity stands on, or the block entity itself"
 	},
-
 	"layer.solid": {
 		"prefix": "layer.solid",
+		"include": "**/optifine/block.properties",
 		"body": [
-			"layer.solid=${1:block}"
+			"layer.solid=${1:oak_leaves}"
 		],
-		"description": "solid texture (shaderpack)"
-
+		"description": "block.properties: no transparency (space-separated list of blocks)"
 	},
-
 	"layer.cutout": {
 		"prefix": "layer.cutout",
+		"include": "**/optifine/block.properties",
 		"body": [
-			"layer.cutout=${1:block}"
+			"layer.cutout=${1:oak_door}"
 		],
-		"description": "cutout texture (shaderpack)"
-
+		"description": "block.properties: fully clear or fully solid pixels. Old name: cutout_mipped"
 	},
-
 	"layer.translucent": {
 		"prefix": "layer.translucent",
+		"include": "**/optifine/block.properties",
 		"body": [
-			"layer.translucent=${1:block}"
+			"layer.translucent=${1:glass_pane}"
 		],
-		"description": "translucent texture (shaderpack)"
-
+		"description": "block.properties: half-transparent pixels. Not for full solid cubes such as stone"
 	},
-
-	"layer.cutout_mipped": {
-		"prefix": "layer.cutout_mipped",
-		"body": [
-			"layer.cutout_mipped=${1:block}"
-		],
-		"description": "Alpha, no blending texture (shaderpack)"
-
-	},
-
 	"method": {
 		"prefix": "method=",
+		"include": "**/optifine/ctm/**/*.properties",
 		"body": [
-			"method=${1|average,layered,cycle|}"
+			"method=${1|ctm,ctm_compact,horizontal,vertical,horizontal+vertical,vertical+horizontal,top,random,repeat,fixed,overlay,overlay_ctm,overlay_random,overlay_repeat,overlay_fixed|}"
 		],
-		"description": ""
-
+		"description": "CTM: how the replacement texture is chosen (required)"
 	},
-
-	"cap": {
-		"prefix": "cap=",
-		"body": [
-			"cap=${1:count}"
-		],
-		"description": ""
-
-	},
-
-	"fade": {
-		"prefix": "fade=",
-		"body": [
-			"fade=${1:seconds}"
-		],
-		"description": ""
-
-	},
-
 	"useGlint": {
 		"prefix": "useGlint",
+		"include": [
+			"**/optifine/cit.properties",
+			"**/optifine/cit/cit.properties"
+		],
 		"body": [
 			"useGlint=${1|true,false|}"
 		],
-		"description": ""
-
+		"description": "cit.properties: use the default enchantment glint if no custom one matches (default true)"
 	},
-
 	"blur": {
-		"prefix": "blur",
+		"prefix": "blur1=",
+		"include": "**/optifine/gui/**/background.properties",
 		"body": [
-			"blur${1|1,2,3|}=${2|1-64,1-3,1-3|}"
+			"blur1=${1:1}"
 		],
-		"description": "custom panaroma blur"
-
+		"description": "background.properties: panorama blur level, 1 to 64"
 	},
-
+	"blur2": {
+		"prefix": "blur2=",
+		"include": "**/optifine/gui/**/background.properties",
+		"body": [
+			"blur2=${1|1,2,3|}"
+		],
+		"description": "background.properties: panorama blur level, 1 to 3"
+	},
+	"blur3": {
+		"prefix": "blur3=",
+		"include": "**/optifine/gui/**/background.properties",
+		"body": [
+			"blur3=${1|1,2,3|}"
+		],
+		"description": "background.properties: panorama blur level, 1 to 3"
+	},
 	"overlay": {
-		"prefix": "overlay.N",
+		"prefix": "overlay",
+		"include": "**/optifine/gui/**/background.properties",
 		"body": [
-			"overlay.${1:N}.${2|top,bottom|}=${3:hex-color}"
+			"overlay${1|1,2|}.${2|top,bottom|}=${3:80FFFFFF}"
 		],
-		"description": "custom panaroma color overlay"
-
+		"description": "background.properties: panorama overlay color, ARGB (first two digits = opacity)"
 	},
-
 	"potion": {
 		"prefix": "potion.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"potion.${1|absorption,bad_omen,blindness,conduit_power,dolphins_grace,fire_resistance,glowing,haste,health_boost,hero_of_the_village,hunger,instant_damage,instant_health,invisibility,jump_boost,levitation,luck,mining_fatigue,nausea,night_vision,poison,regeneration,resistance,saturation,slow_falling,slowness,speed,strength,unluck,water_breathing,weakness,wither,water|}=${2:hex-color}"
+			"potion.${1|absorption,bad_omen,blindness,conduit_power,darkness,dolphins_grace,fire_resistance,glowing,haste,health_boost,hero_of_the_village,hunger,infested,instant_damage,instant_health,invisibility,jump_boost,levitation,luck,mining_fatigue,nausea,night_vision,oozing,poison,raid_omen,regeneration,resistance,saturation,slowness,slow_falling,speed,strength,trial_omen,unluck,water_breathing,weakness,weaving,wind_charged,wither,water|}=${2:385dc6}"
 		],
-		"description": "setting custom potion color (color.properties)"
-
+		"description": "color.properties: potion color (water = plain water bottle)"
 	},
-
 	"egg": {
 		"prefix": "egg.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"egg.${1|shell,spots|}.${2:entity}=${3:hex-color}"
+			"egg.${1|shell,spots|}.${2:creeper}=${3:0da70b}"
 		],
-		"description": "setting custom egg color (color.properties)"
-
+		"description": "color.properties: spawn egg color"
 	},
-
 	"map": {
 		"prefix": "map.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"map.${1|air,black,black_terracotta,blue,blue_terracotta,brown,brown_terracotta,clay,cloth,cyan,cyan_terracotta,diamond,dirt,emerald,foliage,gold,grass,gray,gray_terracotta,green,green_terracotta,ice,iron,lapis,light_blue,light_blue_terracotta,light_gray,light_gray_terracotta,lime,lime_terracotta,magenta,magenta_terracotta,netherrack,obsidian,orange,orange_terracotta,pink,pink_terracotta,purple,purple_terracotta,quartz,red,red_terracotta,sand,stone,tnt,water,warped_hyphae,warped_nylium,warped_stem,warped_wart_block,white,white_terracotta,wood,yellow,yellow_terracotta|}=${2:hex-color}"
+			"map.${1|air,grass,sand,cloth,tnt,ice,iron,foliage,clay,dirt,stone,water,wood,quartz,gold,diamond,lapis,emerald,podzol,netherrack,white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black,white_terracotta,orange_terracotta,magenta_terracotta,light_blue_terracotta,yellow_terracotta,lime_terracotta,pink_terracotta,gray_terracotta,light_gray_terracotta,cyan_terracotta,purple_terracotta,blue_terracotta,brown_terracotta,green_terracotta,red_terracotta,black_terracotta,crimson_nylium,crimson_stem,crimson_hyphae,warped_nylium,warped_stem,warped_hyphae,warped_wart_block,deepslate,raw_iron,glow_lichen|}=${2:7fb238}"
 		],
-		"description": "setting custom block color on maps (color.properties)"
-
+		"description": "color.properties: block color on maps"
 	},
-
 	"sheep": {
 		"prefix": "sheep.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"sheep.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:hex-color}"
+			"sheep.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:ffffff}"
 		],
-		"description": "setting custom sheep color (color.properties)"
-
+		"description": "color.properties: sheep color"
 	},
-
 	"collar": {
 		"prefix": "collar.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"collar.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:hex-color}"
+			"collar.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:ffffff}"
 		],
-		"description": "setting custom collar color (color.properties)"
-
+		"description": "color.properties: wolf and cat collar color"
 	},
-
 	"dye": {
 		"prefix": "dye.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"dye.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:hex-color}"
+			"dye.${1|white,orange,magenta,light_blue,yellow,lime,pink,gray,light_gray,cyan,purple,blue,brown,green,red,black|}=${2:ffffff}"
 		],
-		"description": "setting custom base dye color (color.properties)"
-
+		"description": "color.properties: base dye color"
 	},
-
 	"text": {
 		"prefix": "text.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"text.${1|boss,xpbar,sign,code|}=${2:hex-color}"
+			"text.${1|xpbar,boss,sign|}=${2:80ff20}"
 		],
-		"description": "setting custom text color (color.properties)"
-
+		"description": "color.properties: XP level, boss bar or sign text color"
 	},
-
+	"text.code": {
+		"prefix": "text.code.",
+		"include": "**/optifine/color.properties",
+		"body": [
+			"text.code.${1:0}=${2:000000}"
+		],
+		"description": "color.properties: chat color code, 0 to 31"
+	},
 	"screen": {
 		"prefix": "screen.",
+		"include": "**/optifine/color.properties",
 		"body": [
-			"screen.loading${1|.bar=,.outline=,.progress=,=|}${2:hex-color}"
+			"screen.loading${1|=,.bar=,.outline=,.progress=|}${2:ffffff}"
 		],
-		"description": "setting custom screen (color.properties)"
-
+		"description": "color.properties: loading screen colors"
 	},
-
 	"format": {
-		"prefix": "format.",
+		"prefix": "format=",
+		"include": "**/optifine/colormap/**/*.properties",
 		"body": [
-			"format=${1|fixed,vanilla,grid|}"
+			"format=${1|vanilla,grid,fixed|}"
 		],
-		"description": "custom colormap (colormap.properties)"
-
+		"description": "Colormap: format of the color map"
 	},
-
 	"blocks": {
 		"prefix": "blocks=",
+		"include": "**/optifine/colormap/**/*.properties",
 		"body": [
-			"blocks=${1:blocks + optional properties}"
+			"blocks=${1:stone gold_ore}"
 		],
-		"description": "custom colormap (colormap.properties)"
-
+		"description": "Colormap: blocks to color, with optional properties"
 	},
-
 	"source": {
 		"prefix": "source=",
-		"body": [
-			"souce=${1:image}"
+		"include": [
+			"**/optifine/colormap/**/*.properties",
+			"**/optifine/sky/**/*.properties"
 		],
-		"description": "setting image for colormap (colormap.properties)"
-
+		"body": [
+			"source=${1:./texture.png}"
+		],
+		"description": "Colormap and sky: image to use"
 	},
-
 	"color": {
 		"prefix": "color=",
+		"include": "**/optifine/colormap/**/*.properties",
 		"body": [
-			"color=${1:hex-color}"
+			"color=${1:ffffff}"
 		],
-		"description": "fixed rgb color (colormap.properties)"
-
+		"description": "Colormap: fixed color, or the color of held and dropped blocks"
 	},
-
 	"yVariance": {
 		"prefix": "yVariance=",
+		"include": "**/optifine/colormap/**/*.properties",
 		"body": [
-			"yVariance=${1:value}"
+			"yVariance=${1:0}"
 		],
-		"description": "y-varinace noise for colormap.properties"
-
+		"description": "Colormap, grid format only: random noise added to the height"
 	},
-
 	"yOffset": {
 		"prefix": "yOffset=",
+		"include": "**/optifine/colormap/**/*.properties",
 		"body": [
-			"yOffset=${1:value}"
+			"yOffset=${1:0}"
 		],
-		"description": "offsetting y-value for colormap (colormap.properties)"
-
+		"description": "Colormap, grid format only: value subtracted from the block height"
 	},
-
 	"matchTiles": {
 		"prefix": "matchTiles=",
+		"include": "**/optifine/ctm/**/*.properties",
 		"body": [
-			"matchTiles=${1:tile list}"
+			"matchTiles=${1:stone}"
 		],
-		"description": "connected textures (ctm.properties)"
-
+		"description": "CTM: textures to replace (space-separated list)"
 	},
-
 	"weight": {
 		"prefix": "weight=",
-		"body": [
-			"weight=${1:value}"
+		"include": [
+			"**/optifine/ctm/**/*.properties",
+			"**/optifine/cit/**/*.properties",
+			"**/optifine/gui/**/background.properties"
 		],
-		"description": "connected textures weight ratio (ctm.properties)"
-
-	},
-
+		"body": [
+			"weight=${1:0}"
+		],
+		"description": "CTM and CIT: priority, highest wins (default 0). Panorama: random weight (default 1)"
+	}
 }

@@ -1,21 +1,40 @@
 {
   "name": "optifine-snippets",
-  "displayName": "Optifine Snippets",
+  "displayName": "OptiFine Snippets",
   "publisher": "Egloo",
-  "description": "Simple Snippets for Optifine development",
-  "repository": {"url": "https://github.com/CoderEgloo/optifine-snippets"},
-  "version": "0.0.1",
+  "description": "Snippets for OptiFine resource packs: CTM, CIT, sky, random entities, custom colors and entity models",
+  "version": "0.1.0",
+  "license": "MIT",
   "icon": "logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderEgloo/optifine-snippets"
+  },
+  "bugs": {
+    "url": "https://github.com/CoderEgloo/optifine-snippets/issues"
+  },
   "engines": {
     "vscode": "^1.81.0"
   },
   "categories": [
     "Snippets"
   ],
+  "keywords": [
+    "optifine",
+    "minecraft",
+    "resource pack",
+    "ctm",
+    "cit",
+    "cem",
+    "connected textures"
+  ],
   "contributes": {
     "snippets": [
       {
         "path": "./snippets/snippets.code-snippets"
+      },
+      {
+        "path": "./snippets/templates.code-snippets"
       }
     ]
   }

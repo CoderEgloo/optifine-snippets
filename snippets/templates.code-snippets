@@ -1,0 +1,113 @@
+{
+	"Sky layer": {
+		"prefix": "optifine-sky",
+		"include": "**/optifine/sky/**/*.properties",
+		"body": [
+			"source=${1:./$TM_FILENAME_BASE.png}",
+			"startFadeIn=${2:18:00}",
+			"endFadeIn=${3:19:00}",
+			"endFadeOut=${4:6:00}",
+			"blend=${5|add,subtract,multiply,dodge,burn,screen,replace,overlay,alpha|}",
+			"rotate=${6|true,false|}",
+			"speed=${7:1.0}",
+			"axis=${8:0.0 0.0 1.0}",
+			"weather=${9:clear}",
+			"transition=${10:1}",
+			"# Optional: biomes, heights, days, daysLoop",
+			"$0"
+		],
+		"description": "Sky: one layer (weather can list clear, rain and thunder)"
+	},
+	"CTM full": {
+		"prefix": "optifine-ctm",
+		"include": "**/optifine/ctm/**/*.properties",
+		"body": [
+			"matchBlocks=${1:glass}",
+			"method=ctm",
+			"tiles=${2:0-46}",
+			"connect=${3|block,tile,state|}",
+			"innerSeams=${4|false,true|}",
+			"$0"
+		],
+		"description": "CTM: standard connected texture, needs 47 tiles"
+	},
+	"CTM compact": {
+		"prefix": "optifine-ctm-compact",
+		"include": "**/optifine/ctm/**/*.properties",
+		"body": [
+			"matchBlocks=${1:glass}",
+			"method=ctm_compact",
+			"tiles=${2:0-4}",
+			"connect=${3|block,tile,state|}",
+			"innerSeams=${4|false,true|}",
+			"$0"
+		],
+		"description": "CTM: compact connected texture, needs only 5 tiles"
+	},
+	"CTM random": {
+		"prefix": "optifine-ctm-random",
+		"include": "**/optifine/ctm/**/*.properties",
+		"body": [
+			"matchTiles=${1:stone}",
+			"method=random",
+			"tiles=${2:0-3}",
+			"weights=${3:10 5 5 1}",
+			"symmetry=${4|none,opposite,all|}",
+			"$0"
+		],
+		"description": "CTM: random textures, one weight per tile"
+	},
+	"CIT renamed item": {
+		"prefix": "optifine-cit",
+		"include": "**/optifine/cit/**/*.properties",
+		"body": [
+			"type=item",
+			"items=${1:diamond_sword}",
+			"texture=${2:./$TM_FILENAME_BASE.png}",
+			"components.custom_name=${3:ipattern:*excalibur*}",
+			"# Optional: damage, stackSize, enchantments, enchantmentLevels, hand, weight",
+			"$0"
+		],
+		"description": "CIT: new texture for a renamed item. Old name of the rule: nbt.display.Name"
+	},
+	"Random entity rules": {
+		"prefix": "optifine-random",
+		"include": [
+			"**/optifine/random/**/*.properties",
+			"**/optifine/mob/**/*.properties"
+		],
+		"body": [
+			"textures.${1:1}=${2:2-4}",
+			"weights.${1:1}=${3:10 10 3}",
+			"biomes.${1:1}=${4:desert badlands}",
+			"heights.${1:1}=${5:(-64)-55}",
+			"",
+			"# Fallback if no rule above matches",
+			"textures.${6:2}=${7:1-4}",
+			"$0"
+		],
+		"description": "Random entities: one rule plus a fallback"
+	},
+	"Entity model": {
+		"prefix": "optifine-jem",
+		"include": "*.jem",
+		"body": [
+			"{",
+			"  \"textureSize\": [${1:64}, ${2:32}],",
+			"  \"models\": [",
+			"    {",
+			"      \"part\": \"${3:body}\",",
+			"      \"id\": \"${4:body}\",",
+			"      \"attach\": ${5|false,true|},",
+			"      \"invertAxis\": \"xy\",",
+			"      \"translate\": [${6:0}, ${7:0}, ${8:0}],",
+			"      \"boxes\": [",
+			"        {\"coordinates\": [${9:-4}, ${10:0}, ${11:-4}, ${12:8}, ${13:8}, ${14:8}], \"textureOffset\": [${15:0}, ${16:0}]}",
+			"      ]",
+			"    }$0",
+			"  ]",
+			"}"
+		],
+		"description": "Entity model: starter .jem file with one box"
+	}
+}
